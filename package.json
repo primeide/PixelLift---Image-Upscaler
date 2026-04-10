@@ -1,0 +1,9 @@
+{
+  "name": "pixellift-upscaler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modern browser-based image quality enhancer with 4K and 8K export presets.",
+  "scripts": {
+    "start": "node local-server.js"
+  }
+}

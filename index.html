@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixelLift AI Image Upscaler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <div class="ambient ambient-three"></div>
+
+      <header class="hero" id="home">
+        <nav class="topbar">
+          <div class="brand">
+            <span class="brand-mark"></span>
+            <span>PixelLift</span>
+          </div>
+          <div class="topbar-links">
+            <a class="ghost-link" href="#features">Features</a>
+            <a class="ghost-link" href="#workspace">Launch Studio</a>
+          </div>
+        </nav>
+
+        <div class="hero-grid">
+          <section class="hero-copy">
+            <p class="eyebrow">Premium AI Upscaling Studio</p>
+            <h1>AI Image Upscaler to 4K &amp; 8K</h1>
+            <p class="hero-text">
+              Upload. Enhance. Download ultra-clear images in seconds.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#workspace">Start Enhancing</a>
+              <button class="secondary-button" id="loadDemoButton" type="button">
+                Load Demo Preset
+              </button>
+            </div>
+            <div class="hero-stats">
+              <article>
+                <strong>4K &amp; 8K</strong>
+                <span>One-click ultra HD upscaling presets</span>
+              </article>
+              <article>
+                <strong>Private</strong>
+                <span>Everything runs in your browser</span>
+              </article>
+              <article>
+                <strong>Instant</strong>
+                <span>Fast preview and export workflow</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="hero-panel">
+            <div class="glass-card showcase-card">
+              <p class="panel-label">Studio Highlights</p>
+              <div class="showcase-stack">
+                <article>
+                  <strong>True Upscaling Modes</strong>
+                  <span>4K and 8K resize with smart detail recovery and high-quality interpolation.</span>
+                </article>
+                <article>
+                  <strong>Custom Pro Controls</strong>
+                  <span>Tune brightness, contrast, saturation, sharpening, and quality when needed.</span>
+                </article>
+                <article>
+                  <strong>Visual Compare</strong>
+                  <span>Review before and after output with an interactive slider.</span>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section id="workspace" class="workspace">
+          <section class="studio-panel upload-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Step 1</p>
+                <h2>Choose an image</h2>
+              </div>
+              <span class="status-pill" id="inputStatus">Waiting for image</span>
+            </div>
+
+            <label class="dropzone" id="dropzone">
+              <input id="fileInput" type="file" accept="image/*" />
+              <div class="dropzone-placeholder" id="dropzonePlaceholder">
+                <span class="dropzone-icon">+</span>
+                <strong>Drag &amp; drop an image</strong>
+                <span>or click to browse JPG, PNG, WebP, AVIF</span>
+              </div>
+
+              <div class="dropzone-preview hidden" id="dropzonePreview">
+                <img id="uploadPreviewImage" alt="Selected upload preview" />
+                <div class="dropzone-overlay">
+                  <div>
+                    <strong id="uploadFileName">-</strong>
+                    <span id="uploadResolution">-</span>
+                  </div>
+                  <div class="dropzone-actions">
+                    <button class="mini-button" id="reuploadButton" type="button">Re-upload</button>
+                    <button class="icon-button" id="removeImageButton" type="button" aria-label="Remove selected image">
+                      &times;
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+            <div class="image-meta" id="imageMeta">
+              <article>
+                <span>Original Size</span>
+                <strong id="originalSize">-</strong>
+              </article>
+              <article>
+                <span>Aspect Ratio</span>
+                <strong id="aspectRatio">-</strong>
+              </article>
+              <article>
+                <span>Estimated Export</span>
+                <strong id="exportEstimate">-</strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="studio-grid">
+            <section class="studio-panel controls-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">Step 2</p>
+                  <h2>Enhancement settings</h2>
+                </div>
+                <span class="status-pill" id="modeStatus">4K Mode</span>
+              </div>
+
+              <div class="preset-grid" id="presetGrid">
+                <button class="preset-card active" data-preset="4k" type="button">
+                  <span>4K</span>
+                  <small>3840 x 2160 true upscale</small>
+                </button>
+                <button class="preset-card" data-preset="8k" type="button">
+                  <span>8K</span>
+                  <small>7680 x 4320 true upscale</small>
+                </button>
+                <button class="preset-card" data-preset="custom" type="button">
+                  <span>Custom</span>
+                  <small>Manual enhancement controls</small>
+                </button>
+              </div>
+
+              <div class="field export-field">
+                <label for="formatSelect">Export format</label>
+                <div class="select-shell">
+                  <select id="formatSelect">
+                    <option value="image/png">PNG</option>
+                    <option value="image/jpeg">JPG</option>
+                    <option value="image/webp">WebP</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="toggle-row settings-toggle-row">
+                <label class="switch">
+                  <input id="preserveAspectToggle" type="checkbox" checked />
+                  <span class="switch-ui"></span>
+                  <span>Preserve aspect ratio</span>
+                </label>
+              </div>
+
+              <div id="customControls" class="custom-controls hidden">
+                <div class="field">
+                  <label for="qualityRange">Compression quality</label>
+                  <div class="range-row">
+                    <input id="qualityRange" type="range" min="0.6" max="1" step="0.01" value="0.92" />
+                    <strong id="qualityValue">92%</strong>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="customScaleRange">Scale multiplier</label>
+                  <div class="range-row">
+                    <input id="customScaleRange" type="range" min="1" max="6" step="0.1" value="2" />
+                    <strong id="customScaleValue">2.0x</strong>
+                  </div>
+                </div>
+
+                <div class="control-grid">
+                  <div class="field">
+                    <label for="brightnessRange">Brightness</label>
+                    <div class="range-row">
+                      <input id="brightnessRange" type="range" min="80" max="140" step="1" value="102" />
+                      <strong id="brightnessValue">102%</strong>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="contrastRange">Contrast</label>
+                    <div class="range-row">
+                      <input id="contrastRange" type="range" min="80" max="160" step="1" value="112" />
+                      <strong id="contrastValue">112%</strong>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="saturationRange">Saturation</label>
+                    <div class="range-row">
+                      <input id="saturationRange" type="range" min="70" max="150" step="1" value="108" />
+                      <strong id="saturationValue">108%</strong>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="sharpnessRange">Sharpen</label>
+                    <div class="range-row">
+                      <input id="sharpnessRange" type="range" min="0" max="100" step="1" value="36" />
+                      <strong id="sharpnessValue">36%</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="toggle-row">
+                  <label class="switch">
+                    <input id="noiseReductionToggle" type="checkbox" checked />
+                    <span class="switch-ui"></span>
+                    <span>Noise reduction</span>
+                  </label>
+                </div>
+              </div>
+
+              <p class="mode-note" id="modeNote">
+                4K and 8K use automatic AI-style detail recovery for cleaner upscale results.
+              </p>
+              <div class="action-row">
+                <button class="primary-button" id="enhanceButton" type="button">Enhance Image</button>
+                <button class="secondary-button" id="downloadButton" type="button" disabled>Download</button>
+              </div>
+            </section>
+
+            <section class="studio-panel preview-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">Step 3</p>
+                  <h2>Preview</h2>
+                </div>
+                <span class="status-pill status-pill-accent" id="outputStatus">No output yet</span>
+              </div>
+
+              <div class="compare-shell">
+                <div class="preview-state" id="previewState">
+                  <p>Upload an image to start the enhancement workflow.</p>
+                </div>
+
+                <div class="compare-frame hidden" id="compareFrame">
+                  <img id="beforeImage" alt="Original preview" />
+                  <div class="after-wrapper" id="afterWrapper">
+                    <img id="afterImage" alt="Enhanced preview" />
+                  </div>
+                  <div class="compare-divider" id="compareDivider"></div>
+                  <input id="compareSlider" type="range" min="0" max="100" value="50" />
+                  <div class="compare-label before-label">Original</div>
+                  <div class="compare-label after-label">Enhanced</div>
+                </div>
+              </div>
+
+              <canvas id="workingCanvas" class="hidden"></canvas>
+            </section>
+          </section>
+        </section>
+
+        <section class="trust-section" id="features">
+          <div class="section-heading">
+            <p class="eyebrow">Why PixelLift</p>
+            <h2>Private, fast, and built for clear results.</h2>
+          </div>
+          <div class="trust-grid">
+            <article class="trust-card">
+              <span class="trust-icon">AI</span>
+              <h3>No Upload Required</h3>
+              <p>Your files stay on your device while you enhance them.</p>
+            </article>
+            <article class="trust-card">
+              <span class="trust-icon">CS</span>
+              <h3>Client-side Processing</h3>
+              <p>Canvas-based rendering keeps the workflow local and responsive.</p>
+            </article>
+            <article class="trust-card">
+              <span class="trust-icon">PS</span>
+              <h3>Privacy Safe</h3>
+              <p>No external image transfer is required for the core app flow.</p>
+            </article>
+            <article class="trust-card">
+              <span class="trust-icon">EX</span>
+              <h3>Instant Export</h3>
+              <p>Download your processed image in PNG, JPG, or WebP.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="difference-section" id="difference">
+          <div class="section-heading">
+            <p class="eyebrow">See the Difference</p>
+            <h2>Professional portrait recovery, side by side.</h2>
+          </div>
+          <div class="demo-grid" id="demoGallery"></div>
+        </section>
+      </main>
+
+      <footer class="footer" id="contact">
+        <div class="footer-brand">
+          <span class="brand-mark"></span>
+          <span>PixelLift</span>
+        </div>
+        <div class="footer-links">
+          <a href="#workspace">Launch Studio</a>
+          <a href="#features">Why PixelLift</a>
+          <a href="#difference">See the Difference</a>
+          <a href="#home">Top</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 PixelLift. All rights reserved.</p>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
